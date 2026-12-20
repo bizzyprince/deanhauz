@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Deanhauz</title>
-<meta name="description" content="Original paintings by Deanhauz. Available by direct contact.">
+<meta name="description" content="Original works by Deanhauz. Available by direct contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&display=swap" rel="stylesheet">
@@ -43,17 +43,17 @@
 <body>
 
 <aside>
-  <a href="#paintings" class="logo">DEANHAUZ</a>
+  <a href="#works" class="logo">DEANHAUZ</a>
   <nav>
-    <a href="#paintings" data-p="paintings">Paintings</a>
+    <a href="#works" data-p="works">Works</a>
     <a href="#contact" data-p="contact">Contact</a>
   </nav>
 </aside>
 
 <main>
-  <section class="page" id="paintings"></section>
+  <section class="page" id="works"></section>
   <section class="page" id="contact">
-    <p>All paintings are original and for sale by direct contact with Deanhauz.</p>
+    <p>All works are original and for sale by direct contact with Deanhauz.</p>
     <p id="contact-line"></p>
   </section>
 </main>
@@ -65,12 +65,13 @@
    status: "available" or "sold"                                                        */
 const CONTACT = "";
 const WORKS = [
+  { file: "works/storm-road.jpg", title: "Untitled", details: "Oil, small", status: "available" },
   // { file: "works/painting-1.jpg", title: "Title", details: "Oil on canvas, 24 × 36 in, 2026", status: "available" },
 ];
 /* ===================== */
 
-const pg = document.getElementById('paintings');
-if (!WORKS.length) pg.innerHTML = '<p class="note">New paintings coming soon.</p>';
+const pg = document.getElementById("works");
+if (!WORKS.length) pg.innerHTML = '<p class="note">New works coming soon.</p>';
 WORKS.forEach(w => {
   const f = document.createElement('figure');
   f.innerHTML = `<img src="${w.file}" alt="${w.title}" loading="lazy">
@@ -80,13 +81,13 @@ WORKS.forEach(w => {
 
 const cl = document.getElementById('contact-line');
 if (CONTACT) {
-  const href = CONTACT.startsWith('http') ? CONTACT : 'mailto:' + CONTACT + '?subject=Painting%20inquiry';
+  const href = CONTACT.startsWith('http') ? CONTACT : 'mailto:' + CONTACT + '?subject=Inquiry';
   cl.innerHTML = `<a href="${href}">${CONTACT.replace(/^https?:\/\/(www\.)?/, '')}</a>`;
 }
 
 function show(){
-  const id = (location.hash || '#paintings').slice(1);
-  const target = document.getElementById(id) ? id : 'paintings';
+  const id = (location.hash || '#works').slice(1);
+  const target = document.getElementById(id) ? id : "works";
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === target));
   document.querySelectorAll('aside nav a').forEach(a => a.classList.toggle('on', a.dataset.p === target));
   window.scrollTo(0,0);
