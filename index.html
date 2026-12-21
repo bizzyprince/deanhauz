@@ -3,56 +3,88 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Deanhauz</title>
-<meta name="description" content="Original works by Deanhauz. Available by direct contact.">
+<title>DEANHAUZ</title>
+<meta name="description" content="Works by Deanhauz. Available by direct contact.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Reenie+Beanie&family=IBM+Plex+Mono:wght@300;400&display=swap" rel="stylesheet">
+<!--
+  you weren't supposed to look here.
+  but since you did: every work is a door. not every door is listed.
+-->
 <style>
   *{box-sizing:border-box;margin:0;padding:0}
   body{background:#fff;color:#111;font-family:Helvetica, Arial, sans-serif}
   a{color:inherit;text-decoration:none}
+  ::selection{background:#111;color:#fff}
+  .mono{font-family:'IBM Plex Mono',monospace;font-weight:300}
 
-  aside{position:fixed;top:0;left:0;width:200px;padding:22px 0 0 26px}
-  .logo{font-family:'Reenie Beanie',cursive;font-size:34px;line-height:1;letter-spacing:.04em}
-  aside nav{margin-top:40px;display:flex;flex-direction:column;gap:14px}
-  aside nav a{font-family:'Reenie Beanie',cursive;font-size:19px;letter-spacing:.32em;text-transform:uppercase;color:#222}
-  aside nav a:hover, aside nav a.on{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  /* ---------- sidebar ---------- */
+  aside{position:fixed;top:0;left:0;bottom:0;width:200px;padding:22px 0 22px 26px;display:flex;flex-direction:column}
+  .logo{font-family:'Reenie Beanie',cursive;font-size:34px;line-height:1;letter-spacing:.04em;cursor:pointer;white-space:nowrap}
+  aside nav{margin-top:38px;display:flex;flex-direction:column;gap:12px}
+  aside nav a{display:flex;align-items:baseline;gap:10px;font-family:'Reenie Beanie',cursive;font-size:19px;letter-spacing:.32em;text-transform:uppercase;color:#222}
+  aside nav a i{font-family:'IBM Plex Mono',monospace;font-style:normal;font-size:9px;letter-spacing:.05em;color:#aaa;width:14px}
+  aside nav a.on span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  aside nav a:hover span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+  aside nav a.locked{color:#bbb;cursor:help}
+  aside nav a.locked:hover span{text-decoration:none}
+  .status{margin-top:auto;font-size:10px;line-height:1.7;color:#999;padding-right:10px}
+  .status b{font-weight:400;color:#444}
+  .blink{animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
 
-  main{margin-left:210px;padding:18px 26px 60px 0;max-width:1100px}
-  .page{display:none}
+  main{margin-left:210px;padding:18px 30px 70px 0;max-width:1100px}
+  .page{display:none;animation:fade .5s ease}
   .page.on{display:block}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
 
-  /* works index */
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:34px 24px}
-  .thumb img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transition:opacity .2s}
-  .thumb:hover img{opacity:.85}
-  .thumb span{display:block;margin-top:6px;font-size:11px;font-style:italic;color:#666}
-  .note{font-size:12px;font-style:italic;color:#888;padding-top:14px}
+  /* ---------- works index ---------- */
+  .head{display:flex;justify-content:space-between;align-items:baseline;font-size:10px;color:#999;margin-bottom:22px;letter-spacing:.06em}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:40px 26px}
+  .thumb{position:relative;display:block}
+  .thumb img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(.85) contrast(1.05);transition:filter .6s ease}
+  .thumb:hover img{filter:none}
+  .thumb .cat{display:flex;justify-content:space-between;margin-top:7px;font-size:10px;color:#777}
+  .thumb .t{display:block;margin-top:2px;font-size:11px;font-style:italic;color:#111;opacity:0;transform:translateY(-3px);transition:.35s}
+  .thumb:hover .t{opacity:1;transform:none}
+  .slot{aspect-ratio:3/4;border:1px dashed #d4d4d4;display:flex;align-items:center;justify-content:center;font-size:10px;color:#bbb}
 
-  /* single work */
-  .work{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,1fr);gap:40px;align-items:start}
-  .work img{display:block;max-width:100%;max-height:88vh;cursor:zoom-in}
-  .work h1{font-family:'Reenie Beanie',cursive;font-weight:400;font-size:40px;line-height:1;letter-spacing:.03em}
-  .work .meta{margin-top:10px;font-size:12px;font-style:italic;color:#666}
-  .work .desc{margin-top:22px;font-size:14px;line-height:1.7;max-width:380px}
-  .work .value{margin-top:26px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#666}
-  .work .value b{display:block;margin-top:4px;font-size:20px;letter-spacing:0;text-transform:none;color:#111;font-weight:400}
-  .work .ask{display:inline-block;margin-top:28px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid #111;padding-bottom:2px}
-  .back{display:inline-block;margin-bottom:18px;font-size:11px;font-style:italic;color:#888}
-  .sold{color:#a33;font-style:normal}
+  /* ---------- single work ---------- */
+  .crumb{display:flex;justify-content:space-between;align-items:baseline;font-size:10px;color:#999;margin-bottom:18px;letter-spacing:.06em}
+  .crumb a:hover{color:#111}
+  .work{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(230px,1fr);gap:44px;align-items:start}
+  .work img{display:block;max-width:100%;max-height:86vh;cursor:zoom-in}
+  .work .cat{font-size:10px;color:#999;letter-spacing:.08em}
+  .work h1{margin-top:8px;font-family:'Reenie Beanie',cursive;font-weight:400;font-size:42px;line-height:1;letter-spacing:.03em}
+  .work .desc{margin-top:24px;font-size:14px;line-height:1.8;max-width:360px}
+  .work .desc p+p{margin-top:12px}
+  .r{background:#111;color:#111;padding:0 2px;cursor:crosshair;transition:background .3s,color .3s}
+  .r:hover{background:transparent;color:#111}
+  .work dl{margin-top:28px;display:grid;grid-template-columns:auto 1fr;gap:6px 18px;font-size:10px;color:#999;letter-spacing:.04em}
+  .work dd{color:#111}
+  .work .value{font-size:18px;font-family:Helvetica,Arial,sans-serif;letter-spacing:0}
+  .work .ask{display:inline-block;margin-top:30px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid #111;padding-bottom:2px}
+  .pager{display:flex;gap:18px;margin-top:40px;font-size:10px;color:#999}
+  .pager a:hover{color:#111}
+  .pager .off{opacity:.3;pointer-events:none}
 
-  #contact p{font-size:14px;line-height:1.7;max-width:420px;padding-top:6px}
-  #contact a{border-bottom:1px solid #111}
+  /* ---------- text pages ---------- */
+  .txt{font-size:14px;line-height:1.8;max-width:440px;padding-top:4px}
+  .txt p+p{margin-top:14px}
+  .txt a{border-bottom:1px solid #111}
+  .small{font-size:10px;color:#999}
 
   .lb{position:fixed;inset:0;background:#fff;display:none;align-items:center;justify-content:center;padding:3vw;cursor:zoom-out;z-index:10}
   .lb.open{display:flex}
   .lb img{max-width:100%;max-height:94vh}
 
   @media(max-width:760px){
-    aside{position:static;width:auto;padding:18px 18px 0;display:flex;justify-content:space-between;align-items:baseline}
-    aside nav{margin:0;flex-direction:row;gap:18px}
-    main{margin:0;padding:22px 18px 50px}
+    aside{position:static;width:auto;padding:18px 18px 0;flex-direction:row;flex-wrap:wrap;justify-content:space-between;align-items:baseline}
+    aside nav{margin:0;flex-direction:row;gap:16px}
+    aside nav a i{display:none}
+    .status{display:none}
+    main{margin:0;padding:24px 18px 50px}
     .work{grid-template-columns:1fr;gap:24px}
   }
 </style>
@@ -60,19 +92,38 @@
 <body>
 
 <aside>
-  <a href="#works" class="logo">DEANHAUZ</a>
+  <a href="#works" class="logo" id="logo">DEANHAUZ</a>
   <nav>
-    <a href="#works" data-p="works">Works</a>
-    <a href="#contact" data-p="contact">Contact</a>
+    <a href="#works" data-p="works"><i>01</i><span>Works</span></a>
+    <a href="#contact" data-p="contact"><i>02</i><span>Contact</span></a>
+    <a href="#signal" data-p="signal" class="locked" title="not yet"><i>03</i><span>░░░░░</span></a>
   </nav>
+  <div class="status mono">
+    <div>loc <b id="loc">/works</b></div>
+    <div>t <b id="clock">--:--:--</b><span class="blink">_</span></div>
+    <div>visitor <b id="vis">—</b></div>
+  </div>
 </aside>
 
 <main>
   <section class="page" id="works"></section>
   <section class="page" id="work"></section>
+
   <section class="page" id="contact">
-    <p>All works are original and for sale by direct contact with Deanhauz.</p>
-    <p id="contact-line"></p>
+    <div class="head mono"><span>/contact</span><span>channel: direct</span></div>
+    <div class="txt">
+      <p>Nothing here is sold through a gallery.</p>
+      <p>Every work is acquired by direct contact with Deanhauz. Reference the catalogue number.</p>
+      <p id="contact-line" class="mono" style="font-size:12px"></p>
+    </div>
+  </section>
+
+  <section class="page" id="signal">
+    <div class="head mono"><span>/03</span><span>status: sealed</span></div>
+    <div class="txt mono" style="font-size:12px;color:#777">
+      <p>not yet.</p>
+      <p id="sig"></p>
+    </div>
   </section>
 </main>
 
@@ -82,69 +133,130 @@
 /* ===== EDIT HERE =====
    CONTACT: Deanhauz's email, or a full link (e.g. https://instagram.com/...).
    WORKS: upload photos to the "works" folder, then add one entry per piece, newest first.
-   id: short name used in the link (lowercase, dashes). status: "available" or "sold".     */
+   In descriptions, wrap words in [[double brackets]] to redact them (they reveal on hover).
+   status: "available" or "sold"                                                             */
 const CONTACT = "";
 const WORKS = [
   {
-    id: "violet-hour-strike",
+    id: "001",
     file: "works/storm-road.jpg",
     title: "Violet Hour Strike",
-    details: "Oil, small",
-    description: "A wet highway at dusk, the road running straight into the storm. Lightning hits the mountain ahead while traffic lights and signals blur in the rain. The whole scene is held in deep violets and blues, with the road pulling you in.",
+    medium: "Oil",
+    size: "Small",
+    description: [
+      "The road was already wet when it got here.",
+      "Somewhere past the mountain the lights stop meaning anything. The strike came once. It was enough to [[see where it ends]].",
+      "Do not drive toward it."
+    ],
     value: "$1,000,000+",
     status: "available"
   },
 ];
+const EMPTY_SLOTS = 3; // unnumbered placeholders after the last work. Set to 0 to hide.
 /* ===================== */
 
 const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(3,'0');
+const redact = s => s.replace(/\[\[(.+?)\]\]/g, '<span class="r" title="">$1</span>');
 const contactHref = CONTACT ? (CONTACT.startsWith('http') ? CONTACT : 'mailto:' + CONTACT) : '#contact';
 
-// works index
-$('works').innerHTML = WORKS.length
-  ? '<div class="grid">' + WORKS.map(w =>
-      `<a class="thumb" href="#work/${w.id}"><img src="${w.file}" alt="${w.title}" loading="lazy"><span>${w.title}${w.status==='sold'?' · <span class="sold">sold</span>':''}</span></a>`
-    ).join('') + '</div>'
-  : '<p class="note">New works coming soon.</p>';
+/* index */
+$('works').innerHTML =
+  `<div class="head mono"><span>/works</span><span>${pad(WORKS.length)} catalogued</span></div>` +
+  (WORKS.length || EMPTY_SLOTS ? '<div class="grid">' + WORKS.map(w =>
+    `<a class="thumb" href="#work/${w.id}">
+       <img src="${w.file}" alt="${w.title}" loading="lazy">
+       <span class="cat mono"><span>DH—${w.id}</span><span>${w.status === 'sold' ? 'acquired' : 'open'}</span></span>
+       <span class="t">${w.title}</span>
+     </a>`).join('') +
+    Array.from({length: EMPTY_SLOTS}, (_, i) => `<div><div class="slot mono">DH—${pad(WORKS.length + i + 1)}</div><span class="cat mono" style="display:block;margin-top:7px;font-size:10px;color:#bbb">pending</span></div>`).join('') +
+    '</div>' : '');
 
-// contact page
-if (CONTACT) $('contact-line').innerHTML = `<a href="${contactHref}">${CONTACT.replace(/^https?:\/\/(www\.)?/, '')}</a>`;
+/* contact */
+if (CONTACT) $('contact-line').innerHTML = `→ <a href="${contactHref}">${CONTACT.replace(/^https?:\/\/(www\.)?/, '')}</a>`;
+else $('contact-line').textContent = '→ channel opening soon';
 
-function renderWork(w){
-  const ask = CONTACT && !CONTACT.startsWith('http') ? contactHref + '?subject=' + encodeURIComponent('Inquiry: ' + w.title) : contactHref;
-  $('work').innerHTML = `<a class="back" href="#works">← all works</a>
+/* single work */
+function renderWork(i){
+  const w = WORKS[i], prev = WORKS[i-1], next = WORKS[i+1];
+  const ask = CONTACT && !CONTACT.startsWith('http') ? contactHref + '?subject=' + encodeURIComponent('DH—' + w.id + ' / ' + w.title) : contactHref;
+  const desc = [].concat(w.description || []).map(p => `<p>${redact(p)}</p>`).join('');
+  $('work').innerHTML = `
+    <div class="crumb mono"><a href="#works">/works</a><span>DH—${w.id} · ${i+1} of ${WORKS.length}</span></div>
     <div class="work">
       <img src="${w.file}" alt="${w.title}">
       <div>
+        <div class="cat mono">DH—${w.id}</div>
         <h1>${w.title}</h1>
-        <p class="meta">${w.details || ''}${w.status==='sold'?' · <span class="sold">sold</span>':''}</p>
-        ${w.description ? `<p class="desc">${w.description}</p>` : ''}
-        ${w.value ? `<p class="value">Estimated value<b>${w.value}</b></p>` : ''}
-        ${w.status!=='sold' ? `<a class="ask" href="${ask}">Inquire</a>` : ''}
+        <div class="desc">${desc}</div>
+        <dl class="mono">
+          <dt>medium</dt><dd>${w.medium || '—'}</dd>
+          <dt>size</dt><dd>${w.size || '—'}</dd>
+          <dt>status</dt><dd>${w.status === 'sold' ? 'acquired' : 'open'}</dd>
+          ${w.value ? `<dt>est. value</dt><dd class="value">${w.value}</dd>` : ''}
+        </dl>
+        ${w.status !== 'sold' ? `<a class="ask" href="${ask}">Make contact</a>` : ''}
+        <div class="pager mono">
+          <a href="#work/${prev ? prev.id : ''}" class="${prev ? '' : 'off'}">← prev</a>
+          <a href="#works">index</a>
+          <a href="#work/${next ? next.id : ''}" class="${next ? '' : 'off'}">next →</a>
+        </div>
       </div>
     </div>`;
 }
 
+/* router */
+let current = -1;
 function show(){
   const h = (location.hash || '#works').slice(1);
-  let page = 'works';
+  let page = 'works'; current = -1;
   if (h.startsWith('work/')) {
-    const w = WORKS.find(x => x.id === h.slice(5));
-    if (w) { renderWork(w); page = 'work'; document.title = w.title + ' — Deanhauz'; }
-  } else if (h === 'contact') page = 'contact';
-  if (page !== 'work') document.title = 'Deanhauz';
+    const i = WORKS.findIndex(x => x.id === h.slice(5));
+    if (i > -1) { renderWork(i); page = 'work'; current = i; document.title = 'DH—' + WORKS[i].id + ' / ' + WORKS[i].title; }
+  } else if (h === 'contact' || h === 'signal') page = h;
+  if (page !== 'work') document.title = 'DEANHAUZ';
   document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === page));
   document.querySelectorAll('aside nav a').forEach(a => a.classList.toggle('on', a.dataset.p === (page === 'work' ? 'works' : page)));
+  $('loc').textContent = page === 'work' ? '/works/' + WORKS[current].id : '/' + (page === 'signal' ? '03' : page);
   scrollTo(0,0);
 }
 addEventListener('hashchange', show); show();
 
-// full-size view
+/* keyboard: ← → between works, esc to index */
+addEventListener('keydown', e => {
+  if ($('lb').classList.contains('open')) { if (e.key === 'Escape') $('lb').classList.remove('open'); return; }
+  if (current < 0) return;
+  if (e.key === 'ArrowLeft' && WORKS[current-1]) location.hash = 'work/' + WORKS[current-1].id;
+  if (e.key === 'ArrowRight' && WORKS[current+1]) location.hash = 'work/' + WORKS[current+1].id;
+  if (e.key === 'Escape') location.hash = 'works';
+});
+
+/* full-size view */
 const lb = $('lb');
 document.addEventListener('click', e => {
   if (e.target.matches('.work img')) { lb.querySelector('img').src = e.target.src; lb.classList.add('open'); }
   else if (lb.contains(e.target)) lb.classList.remove('open');
 });
+
+/* status: clock + visitor id */
+const tick = () => $('clock').textContent = new Date().toTimeString().slice(0,8);
+tick(); setInterval(tick, 1000);
+let vid; try { vid = localStorage.getItem('dh_v'); if (!vid) { vid = Math.random().toString(16).slice(2,8); localStorage.setItem('dh_v', vid); } } catch(e) { vid = Math.random().toString(16).slice(2,8); }
+$('vis').textContent = vid;
+$('sig').textContent = 'your mark has been recorded: ' + vid;
+
+/* logo scramble on hover */
+const logo = $('logo'), word = 'DEANHAUZ', glyphs = 'ΔΞΛИHΛUZ#/░▒01';
+let busy = false;
+logo.addEventListener('mouseenter', () => {
+  if (busy) return; busy = true; let f = 0;
+  const iv = setInterval(() => {
+    logo.textContent = word.split('').map((c, i) => i < f / 2 ? c : glyphs[Math.floor(Math.random() * glyphs.length)]).join('');
+    if (++f > word.length * 2) { clearInterval(iv); logo.textContent = word; busy = false; }
+  }, 45);
+});
+
+console.log('%cDH', 'font:20px monospace', '\nthe catalogue is incomplete on purpose.');
 </script>
 </body>
 </html>
