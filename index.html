@@ -19,24 +19,41 @@
   aside nav a{font-family:'Reenie Beanie',cursive;font-size:19px;letter-spacing:.32em;text-transform:uppercase;color:#222}
   aside nav a:hover, aside nav a.on{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 
-  main{margin-left:210px;padding:18px 26px 60px 0;max-width:900px}
+  main{margin-left:210px;padding:18px 26px 60px 0;max-width:1100px}
   .page{display:none}
   .page.on{display:block}
 
-  figure{margin-bottom:70px}
-  figure img{display:block;max-width:100%;max-height:88vh;width:auto}
-  figcaption{margin-top:6px;font-size:11px;font-style:italic;color:#666}
-  figcaption .sold{color:#a33;font-style:normal}
-
+  /* works index */
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:34px 24px}
+  .thumb img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;transition:opacity .2s}
+  .thumb:hover img{opacity:.85}
+  .thumb span{display:block;margin-top:6px;font-size:11px;font-style:italic;color:#666}
   .note{font-size:12px;font-style:italic;color:#888;padding-top:14px}
+
+  /* single work */
+  .work{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(220px,1fr);gap:40px;align-items:start}
+  .work img{display:block;max-width:100%;max-height:88vh;cursor:zoom-in}
+  .work h1{font-family:'Reenie Beanie',cursive;font-weight:400;font-size:40px;line-height:1;letter-spacing:.03em}
+  .work .meta{margin-top:10px;font-size:12px;font-style:italic;color:#666}
+  .work .desc{margin-top:22px;font-size:14px;line-height:1.7;max-width:380px}
+  .work .value{margin-top:26px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#666}
+  .work .value b{display:block;margin-top:4px;font-size:20px;letter-spacing:0;text-transform:none;color:#111;font-weight:400}
+  .work .ask{display:inline-block;margin-top:28px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;border-bottom:1px solid #111;padding-bottom:2px}
+  .back{display:inline-block;margin-bottom:18px;font-size:11px;font-style:italic;color:#888}
+  .sold{color:#a33;font-style:normal}
 
   #contact p{font-size:14px;line-height:1.7;max-width:420px;padding-top:6px}
   #contact a{border-bottom:1px solid #111}
 
-  @media(max-width:700px){
+  .lb{position:fixed;inset:0;background:#fff;display:none;align-items:center;justify-content:center;padding:3vw;cursor:zoom-out;z-index:10}
+  .lb.open{display:flex}
+  .lb img{max-width:100%;max-height:94vh}
+
+  @media(max-width:760px){
     aside{position:static;width:auto;padding:18px 18px 0;display:flex;justify-content:space-between;align-items:baseline}
     aside nav{margin:0;flex-direction:row;gap:18px}
     main{margin:0;padding:22px 18px 50px}
+    .work{grid-template-columns:1fr;gap:24px}
   }
 </style>
 </head>
@@ -52,47 +69,82 @@
 
 <main>
   <section class="page" id="works"></section>
+  <section class="page" id="work"></section>
   <section class="page" id="contact">
     <p>All works are original and for sale by direct contact with Deanhauz.</p>
     <p id="contact-line"></p>
   </section>
 </main>
 
+<div class="lb" id="lb"><img alt=""></div>
+
 <script>
 /* ===== EDIT HERE =====
    CONTACT: Deanhauz's email, or a full link (e.g. https://instagram.com/...).
-   WORKS: upload photos to the "works" folder, then add one line per painting, newest first.
-   status: "available" or "sold"                                                        */
+   WORKS: upload photos to the "works" folder, then add one entry per piece, newest first.
+   id: short name used in the link (lowercase, dashes). status: "available" or "sold".     */
 const CONTACT = "";
 const WORKS = [
-  { file: "works/storm-road.jpg", title: "Untitled", details: "Oil, small", status: "available" },
-  // { file: "works/painting-1.jpg", title: "Title", details: "Oil on canvas, 24 × 36 in, 2026", status: "available" },
+  {
+    id: "violet-hour-strike",
+    file: "works/storm-road.jpg",
+    title: "Violet Hour Strike",
+    details: "Oil, small",
+    description: "A wet highway at dusk, the road running straight into the storm. Lightning hits the mountain ahead while traffic lights and signals blur in the rain. The whole scene is held in deep violets and blues, with the road pulling you in.",
+    value: "$1,000,000+",
+    status: "available"
+  },
 ];
 /* ===================== */
 
-const pg = document.getElementById("works");
-if (!WORKS.length) pg.innerHTML = '<p class="note">New works coming soon.</p>';
-WORKS.forEach(w => {
-  const f = document.createElement('figure');
-  f.innerHTML = `<img src="${w.file}" alt="${w.title}" loading="lazy">
-    <figcaption>${w.title}${w.details ? ' — ' + w.details : ''}${w.status === 'sold' ? ' · <span class="sold">sold</span>' : ''}</figcaption>`;
-  pg.appendChild(f);
-});
+const $ = id => document.getElementById(id);
+const contactHref = CONTACT ? (CONTACT.startsWith('http') ? CONTACT : 'mailto:' + CONTACT) : '#contact';
 
-const cl = document.getElementById('contact-line');
-if (CONTACT) {
-  const href = CONTACT.startsWith('http') ? CONTACT : 'mailto:' + CONTACT + '?subject=Inquiry';
-  cl.innerHTML = `<a href="${href}">${CONTACT.replace(/^https?:\/\/(www\.)?/, '')}</a>`;
+// works index
+$('works').innerHTML = WORKS.length
+  ? '<div class="grid">' + WORKS.map(w =>
+      `<a class="thumb" href="#work/${w.id}"><img src="${w.file}" alt="${w.title}" loading="lazy"><span>${w.title}${w.status==='sold'?' · <span class="sold">sold</span>':''}</span></a>`
+    ).join('') + '</div>'
+  : '<p class="note">New works coming soon.</p>';
+
+// contact page
+if (CONTACT) $('contact-line').innerHTML = `<a href="${contactHref}">${CONTACT.replace(/^https?:\/\/(www\.)?/, '')}</a>`;
+
+function renderWork(w){
+  const ask = CONTACT && !CONTACT.startsWith('http') ? contactHref + '?subject=' + encodeURIComponent('Inquiry: ' + w.title) : contactHref;
+  $('work').innerHTML = `<a class="back" href="#works">← all works</a>
+    <div class="work">
+      <img src="${w.file}" alt="${w.title}">
+      <div>
+        <h1>${w.title}</h1>
+        <p class="meta">${w.details || ''}${w.status==='sold'?' · <span class="sold">sold</span>':''}</p>
+        ${w.description ? `<p class="desc">${w.description}</p>` : ''}
+        ${w.value ? `<p class="value">Estimated value<b>${w.value}</b></p>` : ''}
+        ${w.status!=='sold' ? `<a class="ask" href="${ask}">Inquire</a>` : ''}
+      </div>
+    </div>`;
 }
 
 function show(){
-  const id = (location.hash || '#works').slice(1);
-  const target = document.getElementById(id) ? id : "works";
-  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === target));
-  document.querySelectorAll('aside nav a').forEach(a => a.classList.toggle('on', a.dataset.p === target));
-  window.scrollTo(0,0);
+  const h = (location.hash || '#works').slice(1);
+  let page = 'works';
+  if (h.startsWith('work/')) {
+    const w = WORKS.find(x => x.id === h.slice(5));
+    if (w) { renderWork(w); page = 'work'; document.title = w.title + ' — Deanhauz'; }
+  } else if (h === 'contact') page = 'contact';
+  if (page !== 'work') document.title = 'Deanhauz';
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('on', p.id === page));
+  document.querySelectorAll('aside nav a').forEach(a => a.classList.toggle('on', a.dataset.p === (page === 'work' ? 'works' : page)));
+  scrollTo(0,0);
 }
 addEventListener('hashchange', show); show();
+
+// full-size view
+const lb = $('lb');
+document.addEventListener('click', e => {
+  if (e.target.matches('.work img')) { lb.querySelector('img').src = e.target.src; lb.classList.add('open'); }
+  else if (lb.contains(e.target)) lb.classList.remove('open');
+});
 </script>
 </body>
 </html>
